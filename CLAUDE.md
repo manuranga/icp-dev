@@ -35,7 +35,7 @@ components → environment → runtime. Environment occurs here in hierarchy, bu
 - ./lab/bare-mi : ICP + MI
 - ./lab/db-opsh-docker : ICP + MI + BI  and docker compose with PostgreSQL + OpenSearch
 - ./lab/proxied : docker compose with icp + bi + mi + PostgreSQL + OpenSearch + wire dump tools
-- ./downloads/ballerina-\* : used to build icp, bridge and workflow
+- ./downloads/ballerina-\* : used to build icp, bridge and workflow. Zips live in ~/Downloads/ (shared across clones, reuse if present) and are linked here; unpack here, never in ~/Downloads/.
 - Makefile : `make icp`, `make bridge`, `make workflow`, `make start bare-bi`, **MUST** use make commands when relevant.
   `make icp` runs the test suites, which bind 9445/9446/9450 — stop labs first. `make icp-no-test` builds the dist only (~25s).
 

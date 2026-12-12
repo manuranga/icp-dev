@@ -19,14 +19,17 @@ main() {
 }
 
 install_ballerina() {
-    local dir="downloads/ballerina-$BAL_VERSION-swan-lake-$(bal_platform)"
+    local name="ballerina-$BAL_VERSION-swan-lake-$(bal_platform)"
+    local dir="downloads/$name" zip="$HOME/Downloads/$name.zip"
 
     if [[ ! -x "$dir/bin/bal" ]]; then
-        local url="https://github.com/ballerina-platform/ballerina-distribution/releases/download/v$BAL_VERSION/$(basename "$dir").zip"
-        echo "downloading $url"
-        curl -fL --progress-bar -o downloads/bal.zip "$url"
-        unzip -q -o downloads/bal.zip -d downloads
-        rm downloads/bal.zip
+        local url="https://github.com/ballerina-platform/ballerina-distribution/releases/download/v$BAL_VERSION/$name.zip"
+        if [[ ! -f "$zip" ]]; then
+            echo "downloading $url"
+            curl -fL --progress-bar -o "$zip.$$" "$url" && mv "$zip.$$" "$zip"
+        fi
+        ln -sfn "$zip" "$dir.zip"
+        unzip -q -o "$dir.zip" -d downloads
         chmod +x "$dir"/bin/bal "$dir"/dependencies/*/bin/* 2>/dev/null || true
     fi
 
